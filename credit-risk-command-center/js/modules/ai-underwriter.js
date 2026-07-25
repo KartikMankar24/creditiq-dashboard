@@ -21,7 +21,7 @@ window.AI = (function () {
             employmentType: c.employmentType
           })
         });
-        if (r.ok) {
+        if (r && r.ok) {
           const res = await r.json();
           const p = await predict(c);
           return {
@@ -36,7 +36,7 @@ window.AI = (function () {
           };
         }
       } catch (err) {
-        console.warn("[AI] explain API failed, falling back to local simulation:", err.message);
+        console.warn("[AI] explain API offline, using local engine:", err.message);
       }
     }
     return explainLocal(c);
@@ -62,7 +62,7 @@ window.AI = (function () {
             employmentType: input.employmentType
           })
         });
-        if (r.ok) {
+        if (r && r.ok) {
           const res = await r.json();
           return {
             pd: res.defaultProb,
@@ -76,7 +76,7 @@ window.AI = (function () {
           };
         }
       } catch (err) {
-        console.warn("[AI] predict API failed, falling back to local simulation:", err.message);
+        console.warn("[AI] predict API offline, using local engine:", err.message);
       }
     }
     return scoreLocal(input);
@@ -98,11 +98,11 @@ window.AI = (function () {
             employmentType: c.employmentType
           })
         });
-        if (r.ok) {
+        if (r && r.ok) {
           return await r.json();
         }
       } catch (err) {
-        console.warn("[AI] memo API failed, falling back to local simulation:", err.message);
+        console.warn("[AI] memo API offline, using local engine:", err.message);
       }
     }
     return { memo: memoLocal(c), sourced_from: 'Client Local Fallback' };
