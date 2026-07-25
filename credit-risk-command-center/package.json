@@ -1,0 +1,25 @@
+{
+  "name": "credit-risk-command-center",
+  "version": "1.0.0",
+  "description": "An internal-grade **credit risk management & lending decision platform** — the kind of system used by digital lenders (KreditBee, Navi, LendingKart, Paytm Credit) to monitor portfolios, underwrite applicants, detect fraud, and run collections.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "serve": "node tools/server.mjs",
+    "rebuild": "node -e \"require('node:fs').rmSync('data/crcc.db',{force:true})\" && node tools/server.mjs",
+    "test": "node tools/test-logic.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^12.10.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.1.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.10.0": true
+  }
+}

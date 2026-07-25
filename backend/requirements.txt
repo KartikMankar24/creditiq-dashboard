@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+lightgbm
+shap
+pandas
+numpy
+scikit-learn
+python-dotenv
+requests

@@ -1,0 +1,18 @@
+# Files that must NOT ship to the static deploy (Vercel / any static host).
+# The deployed app runs in static mode on data/preview.json + aggregates only.
+
+node_modules
+tools
+
+# Full-dataset artifacts — only used by the local Node server (node tools/server.mjs)
+data/rows
+data/crcc.db
+data/crcc.db-wal
+data/crcc.db-shm
+
+# local scratch
+_shots
+_*.png
+_*.mjs
+*.log
+.DS_Store
